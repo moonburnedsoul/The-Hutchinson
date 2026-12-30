@@ -17,6 +17,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -31,13 +36,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* ---------- Header ---------- */
 .top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 24px;
+  padding: 12px 20px;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
   background-color: rgba(10, 19, 38, 0.9);
   backdrop-filter: blur(5px);
   border-bottom: 2px solid var(--line);
@@ -51,9 +60,10 @@ body {
 
 .brand span {
   font-family: 'Cinzel Decorative', Georgia, serif;
-  font-size: 2.2rem;
+  font-size: clamp(1rem, 4.5vw, 1.5rem);
   color: var(--accent);
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .logo-icon {
@@ -70,10 +80,12 @@ body {
   box-shadow: 0 3px 8px rgba(212, 175, 106, 0.25);
 }
 
+/* ---------- Layout ---------- */
 .layout {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: flex-start;
   gap: 24px;
   padding: 24px;
   max-width: 1000px;
@@ -82,8 +94,8 @@ body {
 }
 
 .stage-wrap {
-  flex: 1;
-  min-width: 300px;
+  flex: 1 1 320px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,15 +118,19 @@ body {
   height: 100%;
   display: block;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .panel {
   width: 320px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* ---------- Kartu langkah ---------- */
 .step {
   background: linear-gradient(180deg, var(--surface-2), var(--surface));
   border-radius: 16px;
@@ -149,19 +165,33 @@ body {
   font-weight: 700;
 }
 
+/* ---------- Slider ---------- */
 .range {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.95rem;
   color: var(--muted);
 }
 
-.range input[type="range"] {
-  flex: 1;
-  accent-color: var(--accent);
+.range span {
+  min-width: 44px;
 }
 
+.range output {
+  min-width: 44px;
+  text-align: right;
+}
+
+.range input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--accent);
+  touch-action: pan-y;
+}
+
+/* ---------- Tombol ---------- */
 .row {
   display: flex;
   gap: 8px;
@@ -176,6 +206,7 @@ body {
   letter-spacing: 0.03em;
   cursor: pointer;
   transition: all 0.2s;
+  touch-action: manipulation;
 }
 
 .btn:focus-visible {
@@ -185,7 +216,7 @@ body {
 
 .btn.primary {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   background: linear-gradient(180deg, var(--accent-hover), var(--line));
   color: var(--bg);
   font-size: 0.9rem;
@@ -197,6 +228,10 @@ body {
   transform: translateY(-1px);
 }
 
+.btn.primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .btn.primary:disabled {
   background: var(--accent-disabled);
   color: #9aa6c4;
@@ -205,10 +240,12 @@ body {
 }
 
 .btn.small {
-  padding: 8px;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 10px;
   background: var(--btn);
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   border: 1px solid var(--line);
 }
 
@@ -226,6 +263,12 @@ body {
   border-color: var(--accent);
 }
 
+.btn.small:active:not(:disabled) {
+  background: var(--btn-hover);
+  transform: scale(0.96);
+}
+
+/* ---------- Tombol geser (D-pad) ---------- */
 .position-control {
   display: flex;
   flex-direction: column;
@@ -244,27 +287,28 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   width: 100%;
-  max-width: 140px;
+  max-width: 170px;
 }
 
 .dpad-row {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  gap: 4px;
+  gap: 6px;
 }
 
 .dpad-btn {
-  width: 42px;
-  height: 32px;
+  width: 52px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
 }
 
+/* ---------- Footer ---------- */
 .footer {
   text-align: center;
   padding: 20px;
@@ -276,4 +320,63 @@ body {
 .footer span {
   font-weight: 700;
   color: var(--accent);
+}
+
+/* ---------- Tampilan HP ---------- */
+@media (max-width: 720px) {
+  .top {
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  .layout {
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 14px 12px;
+  }
+
+  .stage-wrap {
+    flex: none;
+    width: 100%;
+  }
+
+  .stage {
+    max-width: 100%;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 480px;
+    gap: 12px;
+  }
+
+  .step {
+    padding: 16px;
+  }
+
+  .dpad {
+    max-width: 190px;
+  }
+
+  .dpad-btn {
+    width: 58px;
+    height: 48px;
+    font-size: 0.95rem;
+  }
+}
+
+/* HP kecil */
+@media (max-width: 360px) {
+  .step h2 {
+    font-size: 0.85rem;
+  }
+
+  .btn.small {
+    min-width: 42px;
+    padding: 8px;
+  }
 }
